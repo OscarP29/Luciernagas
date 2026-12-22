@@ -11,7 +11,11 @@ El flujo `.github/workflows/android.yml` genera un proyecto Flutter Android temp
 3. Abre una ejecución completada correctamente y descarga el artefacto **luciernagas-apk-prueba**. Descomprime el ZIP e instala `app-debug.apk` en el dispositivo.
 4. Para ejecutar el flujo manualmente, selecciona **Run workflow** en la página del flujo.
 
-El artefacto se conserva 14 días y no es una publicación de GitHub Releases. El APK está firmado con una clave de depuración temporal del entorno de compilación: sirve para pruebas, no para distribuir la versión final ni garantizar actualizaciones entre ejecuciones. La firma estable de producción se configurará por separado. El identificador Android `com.example.bajavid` es provisional y debe decidirse antes de publicar.
+El artefacto se conserva 14 días y no es una publicación de GitHub Releases. El APK está firmado con una clave de depuración temporal del entorno de compilación: sirve para pruebas, no para distribuir la versión final ni garantizar actualizaciones entre ejecuciones. El identificador Android acordado es `com.oscarp29.luciernagas`; no coincide con el de APK anteriores, por lo que Android los tratará como otra aplicación.
+
+## APK firmado manual
+
+El flujo **APK firmado de prueba** se ejecuta manualmente y no publica un Release. Requiere los secretos de repositorio `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` y `ANDROID_KEY_PASSWORD`. La clave debe mantenerse respaldada fuera de GitHub; nunca guardarla en el repositorio. El flujo comprueba la firma y conserva el APK como artefacto durante siete días. Un APK firmado no significa que las pruebas o la revisión de licencias estén completas.
 
 La aplicación integra experimentalmente youtubedl-android 0.18.1 y FFmpeg para Android 10 (API 29) o posterior. Permite intentar una descarga por vez, elegir un límite de calidad, cancelarla, guardar en `Descargas/Luciernagas`, consultar el historial y recibir enlaces compartidos. Un servicio en primer plano muestra una notificación durante la descarga; en Android 13 o posterior se solicita permiso para mostrar notificaciones. El sistema puede detener la tarea y no se reanuda automáticamente tras un cierre forzado o reinicio. Estas funciones requieren verificación en dispositivos y no garantizan compatibilidad con plataformas o enlaces concretos.
 

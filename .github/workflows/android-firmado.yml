@@ -1,0 +1,68 @@
+name: APK firmado de prueba
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+          cache: true
+      - name: Comprobar secretos
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" && test -n "$ANDROID_KEYSTORE_PASSWORD" && test -n "$ANDROID_KEY_ALIAS" && test -n "$ANDROID_KEY_PASSWORD" || { echo 'Faltan secretos de firma en el repositorio.'; exit 1; }
+          python3 -c 'import base64, os, pathlib; pathlib.Path(os.environ["RUNNER_TEMP"], "luciernagas-signing.jks").write_bytes(base64.b64decode(os.environ["KEYSTORE_BASE64"], validate=True))'
+      - name: Generar proyecto Android
+        env:
+          LUCIERNAGAS_SIGNING: '1'
+        run: |
+          python3 android-assets/test_configure.py
+          flutter create --platforms=android --project-name=bajavid --org=com.example build_app
+          cp lib/main.dart build_app/lib/main.dart
+          cp test/widget_test.dart build_app/test/widget_test.dart
+          python3 android-assets/configure.py
+      - name: Analizar y probar
+        working-directory: build_app
+        run: |
+          flutter analyze
+          flutter test
+      - name: Compilar APK firmado
+        working-directory: build_app
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/luciernagas-signing.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: flutter build apk --release
+      - name: Verificar firma
+        run: |
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs build_app/build/app/outputs/flutter-apk/app-release.apk
+      - name: Guardar APK firmado
+        uses: actions/upload-artifact@v4
+        with:
+          name: luciernagas-apk-firmado
+          path: build_app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
+      - name: Eliminar copia temporal de la clave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/luciernagas-signing.jks"

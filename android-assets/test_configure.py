@@ -2,6 +2,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import os
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent
@@ -25,10 +26,19 @@ class ConfigureTest(unittest.TestCase):
                     '<manifest><application android:label="bajavid" '
                     'android:icon="@mipmap/ic_launcher"><activity></activity>'
                     '</application></manifest>', encoding='utf-8')
-                (app / filename).write_text('minSdk = flutter.minSdkVersion', encoding='utf-8')
-                subprocess.run([sys.executable, str(assets / 'configure.py')], cwd=root, check=True)
+                marker = ('signingConfig = signingConfigs.getByName("debug")' if filename.endswith('.kts')
+                          else 'signingConfig signingConfigs.debug')
+                (app / filename).write_text(
+                    'android {\n namespace "com.example.bajavid"\n applicationId "com.example.bajavid"\n'
+                    ' minSdk = flutter.minSdkVersion\n buildTypes { release { ' + marker + ' } }\n}',
+                    encoding='utf-8')
+                environment = dict(os.environ, LUCIERNAGAS_SIGNING='1')
+                subprocess.run([sys.executable, str(assets / 'configure.py')], cwd=root, env=environment, check=True)
                 gradle = (app / filename).read_text(encoding='utf-8')
                 self.assertIn('minSdk = 29', gradle)
+                self.assertIn('applicationId "com.oscarp29.luciernagas"', gradle)
+                self.assertIn('namespace "com.example.bajavid"', gradle)
+                self.assertIn('ANDROID_KEYSTORE_PASSWORD', gradle)
                 self.assertIn('youtubedl-android:library:0.18.1', gradle)
                 self.assertIn('Luciernagas', (main / 'AndroidManifest.xml').read_text(encoding='utf-8'))
                 self.assertIn('foregroundServiceType="dataSync"', (main / 'AndroidManifest.xml').read_text(encoding='utf-8'))
