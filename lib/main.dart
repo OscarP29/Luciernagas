@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -53,7 +55,7 @@ class WelcomeScreen extends StatelessWidget {
                 Text('Un espacio para guardar videos que quieras volver a ver.',
                     style: text.bodyLarge?.copyWith(color: const Color(0xFF46513A), height: 1.5)),
                 const SizedBox(height: 32),
-                const Text('Esta versión es una vista previa: las descargas aún están en desarrollo.',
+                const Text('Guarda únicamente videos propios o para los que tengas permiso.',
                     style: TextStyle(color: Color(0xFF46513A), height: 1.5)),
                 const SizedBox(height: 32),
                 SizedBox(width: double.infinity, child: FilledButton(
@@ -81,11 +83,70 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  static const channel = MethodChannel('luciernagas/download');
   final link = TextEditingController();
   int selected = 0;
+  bool downloading = false;
+  double progress = 0;
+  String quality = 'best';
+  List<dynamic> history = [];
+
+  @override
+  void initState() {
+    super.initState();
+    channel.setMethodCallHandler(_onNativeEvent);
+    _loadHistory();
+    _loadSharedLink();
+  }
+
+  Future<void> _loadSharedLink() async {
+    try {
+      final value = await channel.invokeMethod<String>('takeSharedLink');
+      if (mounted && value != null) _applySharedLink(value);
+    } on MissingPluginException {
+      // Las pruebas de widgets pueden ejecutarse sin el motor Android.
+    }
+  }
+
+  void _applySharedLink(String value) {
+    final match = RegExp(r'https?://\S+').firstMatch(value);
+    if (match != null) setState(() { link.text = match.group(0)!; selected = 0; });
+  }
+
+  Future<void> _loadHistory() async {
+    try {
+      final raw = await channel.invokeMethod<String>('history');
+      if (mounted && raw != null) setState(() => history = jsonDecode(raw) as List<dynamic>);
+    } on MissingPluginException {
+      // Sin historial nativo en pruebas de widgets.
+    }
+  }
+
+  Future<void> _onNativeEvent(MethodCall call) async {
+    if (!mounted) return;
+    switch (call.method) {
+      case 'sharedLink':
+        _applySharedLink(call.arguments as String);
+      case 'progress':
+        setState(() => progress = (call.arguments as num).toDouble());
+      case 'complete':
+        setState(() { downloading = false; progress = 100; });
+        await _loadHistory();
+        if (mounted) _message('Video guardado en Descargas/Luciernagas.');
+      case 'failure':
+        setState(() => downloading = false);
+        _message(call.arguments as String);
+    }
+  }
+
+  void _message(String text) {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
 
   @override
   void dispose() {
+    channel.setMethodCallHandler(null);
     link.dispose();
     super.dispose();
   }
@@ -102,16 +163,23 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  void checkLink() {
+  Future<void> checkLink() async {
     final uri = Uri.tryParse(link.text.trim());
     final valid = uri != null &&
         (uri.scheme == 'https' || uri.scheme == 'http') &&
         uri.host.isNotEmpty;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(valid
-          ? 'Las descargas aún están en desarrollo.'
-          : 'Introduce un enlace válido que empiece por http o https.'),
-    ));
+    if (!valid) {
+      _message('Introduce un enlace válido que empiece por http o https.');
+      return;
+    }
+    setState(() { downloading = true; progress = 0; });
+    try {
+      await channel.invokeMethod<void>('download', {'url': link.text.trim(), 'quality': quality});
+    } on PlatformException catch (error) {
+      if (mounted) { setState(() => downloading = false); _message(error.message ?? 'No se pudo iniciar la descarga.'); }
+    } on MissingPluginException {
+      if (mounted) { setState(() => downloading = false); _message('El motor de descarga no está disponible.'); }
+    }
   }
 
   @override
@@ -119,11 +187,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final pages = [
       _inicio(),
-      const _InfoPage(
-        icon: Icons.history_rounded,
-        title: 'Tu historial',
-        description: 'Aquí encontrarás tus descargas cuando estén disponibles.',
-      ),
+      _historyPage(),
       const _InfoPage(
         icon: Icons.tune_rounded,
         title: 'Ajustes',
@@ -149,6 +213,33 @@ class _HomeScreenState extends State<HomeScreen> {
           NavigationDestination(icon: Icon(Icons.tune_rounded), label: 'Ajustes'),
         ],
       ),
+    );
+  }
+
+  Widget _historyPage() {
+    if (history.isEmpty) {
+      return const _InfoPage(icon: Icons.history_rounded, title: 'Tu historial',
+          description: 'Tus videos descargados aparecerán aquí.');
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.all(24),
+      itemCount: history.length + 1,
+      itemBuilder: (context, index) {
+        if (index == 0) return Padding(padding: const EdgeInsets.only(bottom: 20),
+          child: Text('Tu historial', style: Theme.of(context).textTheme.headlineMedium));
+        final item = history[index - 1] as Map<String, dynamic>;
+        final date = DateTime.fromMillisecondsSinceEpoch(item['date'] as int);
+        return ListTile(
+          leading: const Icon(Icons.movie_outlined),
+          title: Text(item['name'] as String, maxLines: 2, overflow: TextOverflow.ellipsis),
+          subtitle: Text('${date.day}/${date.month}/${date.year}'),
+          trailing: const Icon(Icons.open_in_new_rounded),
+          onTap: () async {
+            final opened = await channel.invokeMethod<bool>('open', {'uri': item['uri']});
+            if (mounted && opened != true) _message('No se pudo abrir el archivo. Es posible que se haya movido o eliminado.');
+          },
+        );
+      },
     );
   }
 
@@ -194,12 +285,30 @@ class _HomeScreenState extends State<HomeScreen> {
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
               ),
             ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              value: quality,
+              decoration: const InputDecoration(labelText: 'Calidad máxima'),
+              items: const [
+                DropdownMenuItem(value: 'best', child: Text('Mejor disponible')),
+                DropdownMenuItem(value: '720', child: Text('Hasta 720p')),
+                DropdownMenuItem(value: '480', child: Text('Hasta 480p')),
+              ],
+              onChanged: downloading ? null : (value) => setState(() => quality = value ?? 'best'),
+            ),
             const SizedBox(height: 14),
+            if (downloading) ...[
+              LinearProgressIndicator(value: progress > 0 ? progress / 100 : null),
+              const SizedBox(height: 8),
+              Text(progress > 0 ? 'Descargando ${progress.toStringAsFixed(0)} %' : 'Preparando descarga…'),
+              TextButton(onPressed: () => channel.invokeMethod<void>('cancel'), child: const Text('Cancelar')),
+              const SizedBox(height: 8),
+            ],
             SizedBox(width: double.infinity, child: FilledButton.icon(
-              onPressed: checkLink,
+              onPressed: downloading ? null : checkLink,
               style: FilledButton.styleFrom(backgroundColor: ink, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 16)),
               icon: const Icon(Icons.arrow_forward_rounded),
-              label: const Text('Continuar'),
+              label: const Text('Descargar'),
             )),
           ]),
         ),

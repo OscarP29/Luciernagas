@@ -5,22 +5,23 @@ Objetivo: una app Android que guarde localmente videos públicos propios o con p
 ## Fase 0: decisiones y preparación
 - [ ] Confirmar el canal de distribución (GitHub, tienda u otro) y revisar sus políticas y las condiciones de cada plataforma; no prometer compatibilidad universal.
 - [ ] Revisar las licencias y obligaciones de distribución de youtubedl-android, yt-dlp, FFmpeg y sus dependencias, incluidas las variantes realmente compiladas. Documentar fuentes, avisos y cambios exigidos antes de publicar.
-- [ ] Crear cuenta y repositorio en GitHub; decidir si serán públicos o privados.
+- [x] Crear cuenta y repositorio público en GitHub.
 - [ ] Definir versiones compatibles de Android, Flutter, Java y dependencias; fijarlas en el proyecto y en CI.
-- [ ] Crear el proyecto Flutter y un flujo de GitHub Actions que analice, pruebe y genere un APK de prueba instalable.
+- [x] Crear un flujo de GitHub Actions que genere el proyecto Flutter, analice, pruebe y produzca un APK de prueba.
 - [ ] Preparar la firma de producción: respaldar la clave fuera de GitHub y guardar clave y credenciales en Secrets. Nunca subirlas al repositorio. La firma de prueba no sustituye la de producción.
 - [ ] Comprobar los requisitos vigentes de registro o verificación de Android para el canal y los dispositivos elegidos, antes de distribuir.
 - **Listo cuando:** se instala y abre un APK de prueba en un dispositivo, CI pasa y las decisiones de distribución y licencias están documentadas.
 
 ## Fase 1: interfaz y flujo básico
-- [ ] Implementar Bienvenida, Inicio, Historial y Ajustes con navegación y diseño adaptable.
+- [x] Implementar pantallas iniciales de Bienvenida, Inicio, Historial y Ajustes con navegación adaptable; ajustes completos quedan pendientes.
 - [ ] Definir estados vacíos, carga y error; validar enlaces sin acceder a cuentas.
 - [ ] Crear una interfaz de descarga simulada para probar el recorrido sin depender todavía del motor.
-- [ ] Añadir pruebas básicas de navegación y validación.
+- [x] Añadir pruebas básicas de navegación y validación.
 - **Listo cuando:** se puede recorrer el flujo completo en el celular, incluidos errores y estados vacíos.
 
 ## Fase 2: prueba técnica y descargas
 - [ ] Comprobar primero que las versiones elegidas de youtubedl-android, yt-dlp y FFmpeg funcionan juntas en los dispositivos y arquitecturas objetivo.
+- Prototipo integrado con youtubedl-android y FFmpeg 0.18.1, para Android 10 o superior. Compilación, funcionamiento y compatibilidad en dispositivos aún por verificar.
 - [ ] Diseñar el canal Flutter/Kotlin con comandos y eventos tipados: iniciar, progreso, cancelar y resultado/error.
 - [ ] Guardar los archivos en Descargas mediante las API de almacenamiento apropiadas para cada versión de Android, evitando permisos amplios innecesarios.
 - [ ] Ofrecer calidades realmente disponibles y comunicar fallos, cancelaciones y falta de espacio. No garantizar video sin marca de agua.
