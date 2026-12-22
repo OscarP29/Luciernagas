@@ -17,13 +17,21 @@ text = text.replace('</activity>', '''<intent-filter>
         </activity>''', 1)
 manifest.write_text(text, encoding='utf-8')
 
-gradle = root / 'android/app/build.gradle.kts'
+gradle_kotlin = root / 'android/app/build.gradle.kts'
+gradle_groovy = root / 'android/app/build.gradle'
+gradle = gradle_kotlin if gradle_kotlin.exists() else gradle_groovy
 text = gradle.read_text(encoding='utf-8')
 assert 'flutter.minSdkVersion' in text, 'Plantilla Flutter inesperada'
 text = text.replace('flutter.minSdkVersion', '29')
-text += '''\n\ndependencies {
+if gradle == gradle_kotlin:
+    text += '''\n\ndependencies {
     implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
     implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")
+}\n'''
+else:
+    text += '''\n\ndependencies {
+    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+    implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
 }\n'''
 gradle.write_text(text, encoding='utf-8')
 

@@ -23,6 +23,8 @@ jobs:
           channel: stable
           cache: true
       # Se genera el proyecto en CI para no requerir Flutter en la PC.
+      - name: Probar configuración Android
+        run: python3 android-assets/test_configure.py
       - name: Generar proyecto Android
         run: |
           flutter create --platforms=android --project-name=bajavid --org=com.example build_app
