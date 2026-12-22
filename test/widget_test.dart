@@ -17,7 +17,7 @@ void main() {
   testWidgets('informa que las descargas aún no están listas', (tester) async {
     await tester.pumpWidget(const LuciernagasApp());
     await tester.enterText(find.byType(TextField), 'https://example.com/video');
-    await tester.testTextInput.hide();
+    tester.testTextInput.hide();
     await tester.ensureVisible(find.text('Continuar'));
     await tester.tap(find.text('Continuar'));
     await tester.pump();
