@@ -13,4 +13,4 @@ El flujo `.github/workflows/android.yml` genera un proyecto Flutter Android temp
 
 El artefacto se conserva 14 días y no es una publicación de GitHub Releases. El APK está firmado con una clave de depuración temporal del entorno de compilación: sirve para pruebas, no para distribuir la versión final ni garantizar actualizaciones entre ejecuciones. La firma estable de producción se configurará por separado. El identificador Android `com.example.bajavid` es provisional y debe decidirse antes de publicar.
 
-La interfaz actual permite navegar y validar enlaces, pero todavía no descarga videos. El icono Android se incorpora al proyecto temporal desde `android-assets/`.
+La interfaz actual incluye bienvenida, navegación y validación básica de enlaces, pero todavía no descarga videos. La bienvenida aparece cada vez que se abre la aplicación; recordar que ya se completó queda pendiente. El icono Android se incorpora al proyecto temporal desde `android-assets/`.

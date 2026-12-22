@@ -20,7 +20,55 @@ class LuciernagasApp extends StatelessWidget {
         scaffoldBackgroundColor: background,
         useMaterial3: true,
       ),
-      home: const HomeScreen(),
+      home: const WelcomeScreen(),
+    );
+  }
+}
+
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(28),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(color: ink, borderRadius: BorderRadius.circular(24)),
+                  child: const Icon(Icons.auto_awesome_rounded, color: lime, size: 34),
+                ),
+                const SizedBox(height: 48),
+                Text('Hola, esto es\nLuciernagas.', style: text.headlineLarge?.copyWith(
+                  color: ink, fontWeight: FontWeight.w800, height: 1.12, letterSpacing: -1,
+                )),
+                const SizedBox(height: 16),
+                Text('Un espacio para guardar videos que quieras volver a ver.',
+                    style: text.bodyLarge?.copyWith(color: const Color(0xFF46513A), height: 1.5)),
+                const SizedBox(height: 32),
+                const Text('Esta versión es una vista previa: las descargas aún están en desarrollo.',
+                    style: TextStyle(color: Color(0xFF46513A), height: 1.5)),
+                const SizedBox(height: 32),
+                SizedBox(width: double.infinity, child: FilledButton(
+                  onPressed: () => Navigator.of(context).pushReplacement(
+                    MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+                  ),
+                  style: FilledButton.styleFrom(backgroundColor: ink, foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 17)),
+                  child: const Text('Comenzar'),
+                )),
+              ]),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
