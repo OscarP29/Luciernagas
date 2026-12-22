@@ -6,12 +6,16 @@ import 'package:bajavid/main.dart';
 void main() {
   const channel = MethodChannel('luciernagas/download');
   final calls = <MethodCall>[];
+  var seenWelcome = false;
   setUp(() {
     calls.clear();
+    seenWelcome = false;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
       if (call.method == 'history') return '[]';
+      if (call.method == 'hasSeenWelcome') return seenWelcome;
+      if (call.method == 'setSeenWelcome') seenWelcome = true;
       return null;
     });
   });
@@ -22,9 +26,20 @@ void main() {
 
   Future<void> start(WidgetTester tester) async {
     await tester.pumpWidget(const LuciernagasApp());
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Comenzar'));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('la bienvenida solo aparece la primera vez', (tester) async {
+    await start(tester);
+    expect(seenWelcome, isTrue);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(const LuciernagasApp());
+    await tester.pumpAndSettle();
+    expect(find.text('Comenzar'), findsNothing);
+    expect(find.text('Luciernagas'), findsOneWidget);
+  });
 
   testWidgets('navega entre las pantallas', (tester) async {
     await start(tester);

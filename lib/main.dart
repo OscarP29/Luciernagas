@@ -22,8 +22,46 @@ class LuciernagasApp extends StatelessWidget {
         scaffoldBackgroundColor: background,
         useMaterial3: true,
       ),
-      home: const WelcomeScreen(),
+      home: const LaunchScreen(),
     );
+  }
+}
+
+class LaunchScreen extends StatefulWidget {
+  const LaunchScreen({super.key});
+
+  @override
+  State<LaunchScreen> createState() => _LaunchScreenState();
+}
+
+class _LaunchScreenState extends State<LaunchScreen> {
+  static const channel = MethodChannel('luciernagas/download');
+  bool? seenWelcome;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadWelcomeState();
+  }
+
+  Future<void> _loadWelcomeState() async {
+    var seen = false;
+    try {
+      seen = await channel.invokeMethod<bool>('hasSeenWelcome') ?? false;
+    } on PlatformException {
+      // Si no se puede leer, se muestra la bienvenida sin bloquear la app.
+    } on MissingPluginException {
+      // Permite ejecutar la interfaz sin plataforma nativa en pruebas.
+    }
+    if (mounted) setState(() => seenWelcome = seen);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (seenWelcome == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return seenWelcome! ? const HomeScreen() : const WelcomeScreen();
   }
 }
 
@@ -59,9 +97,19 @@ class WelcomeScreen extends StatelessWidget {
                     style: TextStyle(color: Color(0xFF46513A), height: 1.5)),
                 const SizedBox(height: 32),
                 SizedBox(width: double.infinity, child: FilledButton(
-                  onPressed: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
-                  ),
+                  onPressed: () async {
+                    try {
+                      await const MethodChannel('luciernagas/download').invokeMethod<void>('setSeenWelcome');
+                    } on PlatformException {
+                      // Se puede continuar aunque no se haya podido guardar.
+                    } on MissingPluginException {
+                      // Permite ejecutar la interfaz sin plataforma nativa en pruebas.
+                    }
+                    if (!context.mounted) return;
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+                    );
+                  },
                   style: FilledButton.styleFrom(backgroundColor: ink, foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 17)),
                   child: const Text('Comenzar'),

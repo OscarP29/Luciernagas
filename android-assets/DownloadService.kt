@@ -12,6 +12,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.provider.MediaStore
+import android.util.Log
 import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
@@ -63,7 +64,15 @@ class DownloadService : Service() {
         }
         val url = intent?.getStringExtra("url")
         if (url == null) { release(); stopSelf(); return START_NOT_STICKY }
-        startForeground(1, notification("Preparando descarga…", -1))
+        try {
+            startForeground(1, notification("Preparando descarga…", -1))
+        } catch (error: RuntimeException) {
+            Log.e("Luciernagas", "No se pudo iniciar el servicio de descarga", error)
+            release()
+            emit("failure", "No se pudo iniciar la descarga en segundo plano. Revisa las notificaciones y vuelve a intentarlo.")
+            stopSelf()
+            return START_NOT_STICKY
+        }
         val quality = intent.getStringExtra("quality") ?: "best"
         executor.execute { download(url, quality) }
         return START_NOT_STICKY
@@ -118,12 +127,16 @@ class DownloadService : Service() {
             request.addOption("-f", format)
             var lastPercent = -1
             YoutubeDL.execute(request, id) { value, _, _ ->
-                progress = value.toDouble().coerceIn(0.0, 100.0)
+                progress = if (value.isFinite()) value.toDouble().coerceIn(0.0, 100.0) else 0.0
                 emit("progress", progress)
                 val rounded = progress.toInt()
                 if (rounded != lastPercent) {
                     lastPercent = rounded
-                    notifications.notify(1, notification("Descargando $rounded %", rounded))
+                    try {
+                        notifications.notify(1, notification("Descargando $rounded %", rounded))
+                    } catch (error: RuntimeException) {
+                        Log.w("Luciernagas", "No se pudo actualizar la notificación", error)
+                    }
                 }
             }
             if (cancelled) throw InterruptedException()
@@ -158,6 +171,9 @@ class DownloadService : Service() {
                 .put("date", System.currentTimeMillis()).put("status", "completed")
             record(item)
             emit("complete", item.toString())
+        } catch (e: LinkageError) {
+            Log.e("Luciernagas", "No se pudo cargar el motor de descarga", e)
+            emit("failure", "No se pudo cargar el motor de descarga en este dispositivo.")
         } catch (e: Exception) {
             val wasCancelled = cancelled || e is InterruptedException || e is YoutubeDL.CanceledException
             val item = JSONObject().put("name", if (wasCancelled) "Descarga cancelada" else "Descarga fallida")
