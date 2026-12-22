@@ -1,4 +1,4 @@
-# Bajavid
+# Luciernagas
 
 Prototipo Android para guardar localmente contenido propio o autorizado. El alcance y las fases están en [CONTEXTO.md](CONTEXTO.md) y [PLAN.md](PLAN.md).
 
@@ -8,7 +8,9 @@ El flujo `.github/workflows/android.yml` genera un proyecto Flutter Android temp
 
 1. Sube estos archivos al repositorio de GitHub.
 2. Abre la pestaña **Actions** y selecciona **Android de prueba**.
-3. Abre una ejecución completada correctamente y descarga el artefacto **bajavid-apk-prueba**. Descomprime el ZIP e instala `app-debug.apk` en el dispositivo.
+3. Abre una ejecución completada correctamente y descarga el artefacto **luciernagas-apk-prueba**. Descomprime el ZIP e instala `app-debug.apk` en el dispositivo.
 4. Para ejecutar el flujo manualmente, selecciona **Run workflow** en la página del flujo.
 
 El artefacto se conserva 14 días y no es una publicación de GitHub Releases. El APK está firmado con una clave de depuración temporal del entorno de compilación: sirve para pruebas, no para distribuir la versión final ni garantizar actualizaciones entre ejecuciones. La firma estable de producción se configurará por separado. El identificador Android `com.example.bajavid` es provisional y debe decidirse antes de publicar.
+
+La interfaz actual permite navegar y validar enlaces, pero todavía no descarga videos. El icono Android se incorpora al proyecto temporal desde `android-assets/`.

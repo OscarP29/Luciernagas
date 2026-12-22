@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Luciernagas - ideas para el icono</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">Concepts for review — pick a direction (or tell me what you like in each).</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <circle cx="128" cy="64" r="19" fill="#111311"/>
+  <path d="M118 93C86 58 41 72 50 113c6 26 32 40 62 34zM138 93c32-35 77-21 68 20-6 26-32 40-62 34z" fill="#111311"/>
+  <path d="M105 108c0-14 10-23 23-23s23 9 23 23v54c0 20-10 35-23 42-13-7-23-22-23-42z" fill="#111311"/>
+  <circle cx="128" cy="161" r="14" fill="#fff"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <circle cx="128" cy="64" r="19" fill="#111311"/>
+  <path d="M118 93C86 58 41 72 50 113c6 26 32 40 62 34zM138 93c32-35 77-21 68 20-6 26-32 40-62 34z" fill="#111311"/>
+  <path d="M105 108c0-14 10-23 23-23s23 9 23 23v54c0 20-10 35-23 42-13-7-23-22-23-42z" fill="#111311"/>
+  <circle cx="128" cy="161" r="14" fill="#fff"/>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <circle cx="128" cy="64" r="19" fill="#111311"/>
+  <path d="M118 93C86 58 41 72 50 113c6 26 32 40 62 34zM138 93c32-35 77-21 68 20-6 26-32 40-62 34z" fill="#111311"/>
+  <path d="M105 108c0-14 10-23 23-23s23 9 23 23v54c0 20-10 35-23 42-13-7-23-22-23-42z" fill="#111311"/>
+  <circle cx="128" cy="161" r="14" fill="#fff"/>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <circle cx="128" cy="64" r="19" fill="#111311"/>
+  <path d="M118 93C86 58 41 72 50 113c6 26 32 40 62 34zM138 93c32-35 77-21 68 20-6 26-32 40-62 34z" fill="#111311"/>
+  <path d="M105 108c0-14 10-23 23-23s23 9 23 23v54c0 20-10 35-23 42-13-7-23-22-23-42z" fill="#111311"/>
+  <circle cx="128" cy="161" r="14" fill="#fff"/>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Luz central</text><text x="90.0" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Silueta simple con una luz en el centro.</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <path d="M128 35c8 28 20 40 48 48-28 8-40 20-48 48-8-28-20-40-48-48 28-8 40-20 48-48z" fill="#111311"/>
+  <path d="M120 111C71 76 41 111 58 150c9 21 31 31 62 27zM136 111c49-35 79 0 62 39-9 21-31 31-62 27z" fill="#111311"/>
+  <path d="M128 119c-12 0-20 9-20 22v33c0 19 8 34 20 43 12-9 20-24 20-43v-33c0-13-8-22-20-22z" fill="#111311"/>
+  <path d="M119 171h18v13h-18z" fill="#fff"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <path d="M128 35c8 28 20 40 48 48-28 8-40 20-48 48-8-28-20-40-48-48 28-8 40-20 48-48z" fill="#111311"/>
+  <path d="M120 111C71 76 41 111 58 150c9 21 31 31 62 27zM136 111c49-35 79 0 62 39-9 21-31 31-62 27z" fill="#111311"/>
+  <path d="M128 119c-12 0-20 9-20 22v33c0 19 8 34 20 43 12-9 20-24 20-43v-33c0-13-8-22-20-22z" fill="#111311"/>
+  <path d="M119 171h18v13h-18z" fill="#fff"/>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <path d="M128 35c8 28 20 40 48 48-28 8-40 20-48 48-8-28-20-40-48-48 28-8 40-20 48-48z" fill="#111311"/>
+  <path d="M120 111C71 76 41 111 58 150c9 21 31 31 62 27zM136 111c49-35 79 0 62 39-9 21-31 31-62 27z" fill="#111311"/>
+  <path d="M128 119c-12 0-20 9-20 22v33c0 19 8 34 20 43 12-9 20-24 20-43v-33c0-13-8-22-20-22z" fill="#111311"/>
+  <path d="M119 171h18v13h-18z" fill="#fff"/>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <path d="M128 35c8 28 20 40 48 48-28 8-40 20-48 48-8-28-20-40-48-48 28-8 40-20 48-48z" fill="#111311"/>
+  <path d="M120 111C71 76 41 111 58 150c9 21 31 31 62 27zM136 111c49-35 79 0 62 39-9 21-31 31-62 27z" fill="#111311"/>
+  <path d="M128 119c-12 0-20 9-20 22v33c0 19 8 34 20 43 12-9 20-24 20-43v-33c0-13-8-22-20-22z" fill="#111311"/>
+  <path d="M119 171h18v13h-18z" fill="#fff"/>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Destello</text><text x="592.6666666666667" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Un destello se convierte en luciernaga.</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <path d="M128 39c-10 0-18 8-18 18s8 18 18 18 18-8 18-18-8-18-18-18zM121 97C95 66 51 70 45 103c-5 29 24 48 68 47zM135 97c26-31 70-27 76 6 5 29-24 48-68 47z" fill="#111311"/>
+  <path d="M104 103c0-13 11-23 24-23s24 10 24 23v45h-48zM104 158h48c-2 28-11 46-24 54-13-8-22-26-24-54z" fill="#111311"/>
+  <circle cx="128" cy="183" r="8" fill="#fff"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <path d="M128 39c-10 0-18 8-18 18s8 18 18 18 18-8 18-18-8-18-18-18zM121 97C95 66 51 70 45 103c-5 29 24 48 68 47zM135 97c26-31 70-27 76 6 5 29-24 48-68 47z" fill="#111311"/>
+  <path d="M104 103c0-13 11-23 24-23s24 10 24 23v45h-48zM104 158h48c-2 28-11 46-24 54-13-8-22-26-24-54z" fill="#111311"/>
+  <circle cx="128" cy="183" r="8" fill="#fff"/>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <path d="M128 39c-10 0-18 8-18 18s8 18 18 18 18-8 18-18-8-18-18-18zM121 97C95 66 51 70 45 103c-5 29 24 48 68 47zM135 97c26-31 70-27 76 6 5 29-24 48-68 47z" fill="#111311"/>
+  <path d="M104 103c0-13 11-23 24-23s24 10 24 23v45h-48zM104 158h48c-2 28-11 46-24 54-13-8-22-26-24-54z" fill="#111311"/>
+  <circle cx="128" cy="183" r="8" fill="#fff"/>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <path d="M128 39c-10 0-18 8-18 18s8 18 18 18 18-8 18-18-8-18-18-18zM121 97C95 66 51 70 45 103c-5 29 24 48 68 47zM135 97c26-31 70-27 76 6 5 29-24 48-68 47z" fill="#111311"/>
+  <path d="M104 103c0-13 11-23 24-23s24 10 24 23v45h-48zM104 158h48c-2 28-11 46-24 54-13-8-22-26-24-54z" fill="#111311"/>
+  <circle cx="128" cy="183" r="8" fill="#fff"/>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Alas abiertas</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Alas amplias y luz separada.</text></svg>

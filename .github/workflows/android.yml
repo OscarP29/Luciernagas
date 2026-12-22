@@ -12,8 +12,8 @@ jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -28,6 +28,9 @@ jobs:
           flutter create --platforms=android --project-name=bajavid --org=com.example build_app
           cp lib/main.dart build_app/lib/main.dart
           cp test/widget_test.dart build_app/test/widget_test.dart
+          mkdir -p build_app/android/app/src/main/res/drawable
+          cp android-assets/ic_luciernagas.xml build_app/android/app/src/main/res/drawable/
+          sed -i 's/android:label="bajavid"/android:label="Luciernagas"/; s|android:icon="@mipmap/ic_launcher"|android:icon="@drawable/ic_luciernagas"|' build_app/android/app/src/main/AndroidManifest.xml
       - name: Analizar y probar
         working-directory: build_app
         run: |
@@ -39,7 +42,7 @@ jobs:
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: bajavid-apk-prueba
+          name: luciernagas-apk-prueba
           path: build_app/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 14

@@ -1,4 +1,4 @@
-# Bajavid (nombre provisional): contexto
+# Luciernagas: contexto
 
 ## Objetivo
 App Android para guardar videos de TikTok, Instagram, Facebook y YouTube, propios o con permiso. La versión de PC va después.
@@ -17,6 +17,7 @@ App Android para guardar videos de TikTok, Instagram, Facebook y YouTube, propio
 
 ## Diseño
 - Estilo plano, tarjetas y botones muy redondeados.
+- Identidad: luciérnaga con luz central; animaciones suaves y breves inspiradas en la fluidez de Apple, respetando la preferencia de movimiento reducido.
 - Fondo #F2FBE3, lima #B4CC5C, negro #111311, blanco.
 - Tipografía Inter o la del sistema.
 - Pantallas: Bienvenida, Inicio, Historial, Ajustes.
