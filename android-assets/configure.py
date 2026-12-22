@@ -51,7 +51,7 @@ if os.environ.get('LUCIERNAGAS_SIGNING') == '1':
     buildTypes {'''
         replacement = 'signingConfig = signingConfigs.getByName("release")'
     else:
-        marker = 'signingConfig signingConfigs.debug'
+        marker = 'signingConfig = signingConfigs.debug'
         signing = '''signingConfigs {
         release {
             storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
@@ -62,7 +62,7 @@ if os.environ.get('LUCIERNAGAS_SIGNING') == '1':
     }
 
     buildTypes {'''
-        replacement = 'signingConfig signingConfigs.release'
+        replacement = 'signingConfig = signingConfigs.release'
     assert marker in text and 'buildTypes {' in text, 'No se encontró la configuración de firma de Flutter'
     text = text.replace('buildTypes {', signing, 1).replace(marker, replacement, 1)
 if gradle == gradle_kotlin:

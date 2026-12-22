@@ -27,7 +27,7 @@ class ConfigureTest(unittest.TestCase):
                     'android:icon="@mipmap/ic_launcher"><activity></activity>'
                     '</application></manifest>', encoding='utf-8')
                 marker = ('signingConfig = signingConfigs.getByName("debug")' if filename.endswith('.kts')
-                          else 'signingConfig signingConfigs.debug')
+                          else 'signingConfig = signingConfigs.debug')
                 (app / filename).write_text(
                     'android {\n namespace "com.example.bajavid"\n applicationId "com.example.bajavid"\n'
                     ' minSdk = flutter.minSdkVersion\n buildTypes { release { ' + marker + ' } }\n}',
