@@ -34,7 +34,7 @@ void main() {
     expect(find.text('Tu historial'), findsOneWidget);
     await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
-    expect(find.text('Las opciones de la aplicación llegarán pronto.'), findsOneWidget);
+    expect(find.text('Buscar versiones'), findsOneWidget);
   });
 
   testWidgets('envía el enlace válido al motor', (tester) async {

@@ -6,7 +6,11 @@ root = Path('build_app')
 main = root / 'android/app/src/main'
 manifest = main / 'AndroidManifest.xml'
 text = manifest.read_text(encoding='utf-8')
-text = text.replace('<application', '<uses-permission android:name="android.permission.INTERNET" />\n    <application', 1)
+text = text.replace('<application', '''<uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application''', 1)
 text = text.replace('android:label="bajavid"', 'android:label="Luciernagas"')
 text = text.replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/ic_luciernagas" android:extractNativeLibs="true"')
 text = text.replace('</activity>', '''<intent-filter>
@@ -15,6 +19,9 @@ text = text.replace('</activity>', '''<intent-filter>
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>''', 1)
+text = text.replace('</application>', '''<service android:name=".DownloadService"
+            android:exported="false" android:foregroundServiceType="dataSync" />
+    </application>''', 1)
 manifest.write_text(text, encoding='utf-8')
 
 gradle_kotlin = root / 'android/app/build.gradle.kts'
@@ -41,3 +48,4 @@ shutil.copy('android-assets/ic_luciernagas.xml', drawable)
 activity = main / 'kotlin/com/example/bajavid/MainActivity.kt'
 assert activity.exists(), 'No se encontró MainActivity generado'
 shutil.copy('android-assets/MainActivity.kt', activity)
+shutil.copy('android-assets/DownloadService.kt', activity.parent)

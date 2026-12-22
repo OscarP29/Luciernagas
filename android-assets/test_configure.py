@@ -14,7 +14,7 @@ class ConfigureTest(unittest.TestCase):
                 root = Path(directory)
                 assets = root / 'android-assets'
                 assets.mkdir()
-                for name in ('configure.py', 'MainActivity.kt', 'ic_luciernagas.xml'):
+                for name in ('configure.py', 'MainActivity.kt', 'DownloadService.kt', 'ic_luciernagas.xml'):
                     (assets / name).write_bytes((ASSETS / name).read_bytes())
                 app = root / 'build_app/android/app'
                 main = app / 'src/main'
@@ -31,7 +31,9 @@ class ConfigureTest(unittest.TestCase):
                 self.assertIn('minSdk = 29', gradle)
                 self.assertIn('youtubedl-android:library:0.18.1', gradle)
                 self.assertIn('Luciernagas', (main / 'AndroidManifest.xml').read_text(encoding='utf-8'))
+                self.assertIn('foregroundServiceType="dataSync"', (main / 'AndroidManifest.xml').read_text(encoding='utf-8'))
                 self.assertEqual(activity.read_bytes(), (ASSETS / 'MainActivity.kt').read_bytes())
+                self.assertTrue((activity.parent / 'DownloadService.kt').exists())
 
 
 if __name__ == '__main__':

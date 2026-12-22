@@ -26,6 +26,7 @@ Objetivo: una app Android que guarde localmente videos públicos propios o con p
 - [ ] Guardar los archivos en Descargas mediante las API de almacenamiento apropiadas para cada versión de Android, evitando permisos amplios innecesarios.
 - [ ] Ofrecer calidades realmente disponibles y comunicar fallos, cancelaciones y falta de espacio. No garantizar video sin marca de agua.
 - [ ] Definir y probar el comportamiento al bloquear la pantalla, perder conexión, cerrar la app o reiniciar el dispositivo; usar las APIs de ejecución en segundo plano y notificaciones que correspondan.
+- Implementado servicio de primer plano con notificación y cancelación; la reanudación automática y las pruebas en dispositivos siguen pendientes.
 - [ ] Probar enlaces públicos autorizados y documentar resultados y restricciones por plataforma. No eludir DRM, autenticación ni controles de acceso.
 - **Listo cuando:** una descarga autorizada funciona de extremo a extremo, se puede cancelar y su resultado se encuentra en Descargas; la compatibilidad por plataforma está registrada sin promesas generales.
 
@@ -39,6 +40,7 @@ Objetivo: una app Android que guarde localmente videos públicos propios o con p
 - [ ] Evaluar el mecanismo de actualización del motor, su procedencia, integridad, compatibilidad y políticas del canal elegido. No ejecutar ni actualizar binarios descargados automáticamente hasta validarlo.
 - [ ] Definir frecuencia y controles de actualización; evitar asumir que Android ejecutará una tarea exactamente una vez al día.
 - [ ] Consultar versiones de GitHub Releases y avisar al usuario; explicar que la instalación de APK externos requiere intervención y autorización del usuario según Android.
+- Implementada consulta manual de la última publicación estable en Ajustes; falta validar con versiones publicadas reales y firma estable.
 - [ ] Verificar que una actualización firmada con la misma clave conserva los datos.
 - **Listo cuando:** el mecanismo elegido está documentado y una actualización real conserva historial y ajustes.
 

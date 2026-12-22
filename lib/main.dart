@@ -97,6 +97,21 @@ class _HomeScreenState extends State<HomeScreen> {
     channel.setMethodCallHandler(_onNativeEvent);
     _loadHistory();
     _loadSharedLink();
+    _loadStatus();
+  }
+
+  Future<void> _loadStatus() async {
+    try {
+      final status = await channel.invokeMapMethod<String, dynamic>('status');
+      if (mounted && status != null) {
+        setState(() {
+          downloading = status['active'] == true;
+          progress = (status['progress'] as num?)?.toDouble() ?? 0;
+        });
+      }
+    } on MissingPluginException {
+      // El servicio Android no existe en las pruebas de widgets.
+    }
   }
 
   Future<void> _loadSharedLink() async {
@@ -135,6 +150,8 @@ class _HomeScreenState extends State<HomeScreen> {
         if (mounted) _message('Video guardado en Descargas/Luciernagas.');
       case 'failure':
         setState(() => downloading = false);
+        await _loadHistory();
+        if (!mounted) return;
         _message(call.arguments as String);
     }
   }
@@ -188,11 +205,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final pages = [
       _inicio(),
       _historyPage(),
-      const _InfoPage(
-        icon: Icons.tune_rounded,
-        title: 'Ajustes',
-        description: 'Las opciones de la aplicación llegarán pronto.',
-      ),
+      _settingsPage(),
     ];
     return Scaffold(
       body: SafeArea(
@@ -216,6 +229,53 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _settingsPage() {
+    return ListView(padding: const EdgeInsets.all(24), children: [
+      Text('Ajustes', style: Theme.of(context).textTheme.headlineMedium),
+      const SizedBox(height: 20),
+      const ListTile(
+        leading: Icon(Icons.folder_outlined),
+        title: Text('Carpeta de descargas'),
+        subtitle: Text('Descargas / Luciernagas'),
+      ),
+      ListTile(
+        leading: const Icon(Icons.system_update_alt_rounded),
+        title: const Text('Buscar versiones'),
+        subtitle: const Text('Comprobar la última versión publicada en GitHub'),
+        trailing: const Icon(Icons.refresh_rounded),
+        onTap: () async {
+          try {
+            _message('Buscando versiones…');
+            final info = await channel.invokeMapMethod<String, dynamic>('checkUpdates');
+            if (!mounted) return;
+            final status = info?['status'];
+            final description = switch (status) {
+              'update' => 'Hay una nueva versión: ${info?['tag']}.',
+              'current' => 'Ya tienes la versión más reciente publicada.',
+              'no_release' => 'Todavía no hay versiones publicadas.',
+              'unknown_version' => 'Hay una publicación, pero no se pudo comparar su versión.',
+              _ => 'No se pudieron consultar las versiones. Revisa la conexión.',
+            };
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(description),
+              action: status == 'update' || status == 'unknown_version'
+                  ? SnackBarAction(label: 'Ver', onPressed: () => channel.invokeMethod<void>('openReleases'))
+                  : null,
+            ));
+          } on PlatformException {
+            if (mounted) _message('No se pudo abrir el navegador.');
+          }
+        },
+      ),
+      const ListTile(
+        leading: Icon(Icons.info_outline_rounded),
+        title: Text('Información'),
+        subtitle: Text('Versión de prueba. Las descargas pueden fallar según la plataforma y la conexión.'),
+      ),
+    ]);
+  }
+
   Widget _historyPage() {
     if (history.isEmpty) {
       return const _InfoPage(icon: Icons.history_rounded, title: 'Tu historial',
@@ -231,12 +291,22 @@ class _HomeScreenState extends State<HomeScreen> {
         }
         final item = history[index - 1] as Map<String, dynamic>;
         final date = DateTime.fromMillisecondsSinceEpoch(item['date'] as int);
+        final failed = item['status'] == 'failed' || item['status'] == 'cancelled';
         return ListTile(
-          leading: const Icon(Icons.movie_outlined),
+          leading: Icon(failed ? Icons.error_outline_rounded : Icons.movie_outlined),
           title: Text(item['name'] as String, maxLines: 2, overflow: TextOverflow.ellipsis),
           subtitle: Text('${date.day}/${date.month}/${date.year}'),
-          trailing: const Icon(Icons.open_in_new_rounded),
+          trailing: Icon(failed ? Icons.refresh_rounded : Icons.open_in_new_rounded),
           onTap: () async {
+            if (failed) {
+              setState(() {
+                link.text = item['url'] as String? ?? '';
+                quality = item['quality'] as String? ?? 'best';
+                selected = 0;
+              });
+              _message('Revisa el enlace y pulsa Descargar para reintentar.');
+              return;
+            }
             final opened = await channel.invokeMethod<bool>('open', {'uri': item['uri']});
             if (mounted && opened != true) _message('No se pudo abrir el archivo. Es posible que se haya movido o eliminado.');
           },
