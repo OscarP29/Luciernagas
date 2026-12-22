@@ -1,0 +1,45 @@
+name: Android de prueba
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+          cache: true
+      # Se genera el proyecto en CI para no requerir Flutter en la PC.
+      - name: Generar proyecto Android
+        run: |
+          flutter create --platforms=android --project-name=bajavid --org=com.example build_app
+          cp lib/main.dart build_app/lib/main.dart
+          cp test/widget_test.dart build_app/test/widget_test.dart
+      - name: Analizar y probar
+        working-directory: build_app
+        run: |
+          flutter analyze
+          flutter test
+      - name: Compilar APK de prueba
+        working-directory: build_app
+        run: flutter build apk --debug
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: bajavid-apk-prueba
+          path: build_app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
