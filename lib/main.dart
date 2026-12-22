@@ -225,8 +225,10 @@ class _HomeScreenState extends State<HomeScreen> {
       padding: const EdgeInsets.all(24),
       itemCount: history.length + 1,
       itemBuilder: (context, index) {
-        if (index == 0) return Padding(padding: const EdgeInsets.only(bottom: 20),
-          child: Text('Tu historial', style: Theme.of(context).textTheme.headlineMedium));
+        if (index == 0) {
+          return Padding(padding: const EdgeInsets.only(bottom: 20),
+            child: Text('Tu historial', style: Theme.of(context).textTheme.headlineMedium));
+        }
         final item = history[index - 1] as Map<String, dynamic>;
         final date = DateTime.fromMillisecondsSinceEpoch(item['date'] as int);
         return ListTile(
